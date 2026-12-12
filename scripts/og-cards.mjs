@@ -32,31 +32,40 @@ const DIST = process.argv[2] ?? 'dist';
 
 const WIDTH = 1200;
 const HEIGHT = 630;
+
+// Neumorphic card: the card sits on a soft grey canvas, raised by a blurred
+// shadow below-right and a blurred highlight above-left. Text is inset from
+// the card edge, not from the canvas edge.
+const CARD = { x: 60, y: 48, w: WIDTH - 120, h: 534, r: 36 };
 const PAD = 72;
-const CONTENT_WIDTH = WIDTH - PAD * 2;
-const RULE_Y = 516;
-const FOOTER_Y = 566;
-const TITLE_TOP = 250;
-const DESC_SIZE = 26;
-const DESC_LINE_HEIGHT = 34;
+const TEXT_X = CARD.x + PAD;
+const CONTENT_WIDTH = CARD.w - PAD * 2;
+const FOOTER_Y = 530;
+const TITLE_TOP = 236;
+const DESC_SIZE = 30;
+const DESC_LINE_HEIGHT = 38;
+/** Smallest gap between the last title line and the description. */
+const DESC_GAP = 60;
 
 const COLORS = {
-  bg: '#ffffff',
-  text: '#171717',
-  muted: '#64748b',
-  accent: '#2563eb',
-  border: '#e5e7eb',
+  bgTop: '#e4e8ee',
+  bgBottom: '#d6dbe3',
+  card: '#dfe3ea',
+  text: '#0b0b12',
+  muted: '#3f4654',
+  label: '#5f6675',
+  accent: '#f7573b',
+  shadow: '#a3abbd',
 };
 
-const SERIF =
-  "Georgia, 'DejaVu Serif', 'Liberation Serif', 'Times New Roman', serif";
 const SANS = "Arial, Helvetica, 'DejaVu Sans', 'Liberation Sans', sans-serif";
 
 const SITE_NAME = 'Sadra Gholami';
 const SITE_HOST = 'gsadra.github.io';
 
-/** Average glyph advance, in em, used to wrap lines without text metrics. */
-const CHAR_FACTOR = 0.58;
+/** Average glyph advance, in em, used to wrap lines without text metrics.
+ *  A bold sans face is a little wider than the serif this replaced. */
+const CHAR_FACTOR = 0.56;
 
 const ENTITIES = {
   '&amp;': '&',
@@ -157,8 +166,9 @@ const clampLines = (lines, maxLines, maxChars) => {
 
 /** Larger type for short titles; smaller type when a title needs a third line. */
 const TITLE_TIERS = [
-  { size: 64, maxLines: 2 },
-  { size: 56, maxLines: 3 },
+  { size: 72, maxLines: 2 },
+  { size: 62, maxLines: 2 },
+  { size: 54, maxLines: 3 },
   { size: 48, maxLines: 3 },
 ];
 
@@ -179,40 +189,59 @@ const fitTitle = (title) => {
 
 const cardSvg = ({ label, title, description }) => {
   const { lines, size } = fitTitle(title);
-  const lineHeight = Math.round(size * 1.18);
+  const lineHeight = Math.round(size * 1.12);
   const lastBaseline = TITLE_TOP + (lines.length - 1) * lineHeight;
 
   const descMaxChars = Math.floor(CONTENT_WIDTH / (DESC_SIZE * 0.52));
-  const descLines = description
-    ? clampLines(wrapText(description, descMaxChars), 2, descMaxChars)
-    : [];
-  // Sit just below the title, but never closer than 36px to the footer rule, so
-  // a three-line title cannot push the description into it.
-  const descFloor = RULE_Y - 36 - (descLines.length - 1) * DESC_LINE_HEIGHT;
-  const descTop = Math.min(lastBaseline + 82, descFloor);
+  const wrapped = description ? wrapText(description, descMaxChars) : [];
+  // Use as many lines as keep the gap under the title and the space above the
+  // footer; large type means a three-line title can only take two lines here.
+  let descLines = [];
+  let descTop = lastBaseline + 72;
+  for (let count = Math.min(3, wrapped.length); count >= 1; count -= 1) {
+    const floor = FOOTER_Y - 56 - (count - 1) * DESC_LINE_HEIGHT;
+    const top = Math.min(lastBaseline + 72, floor);
+    if (top - lastBaseline >= DESC_GAP) {
+      descLines = clampLines(wrapped, count, descMaxChars);
+      descTop = top;
+      break;
+    }
+  }
 
   const titleSpans = lines
     .map(
       (line, index) =>
-        `<tspan x="${PAD}" y="${TITLE_TOP + index * lineHeight}">${esc(line)}</tspan>`,
+        `<tspan x="${TEXT_X}" y="${TITLE_TOP + index * lineHeight}">${esc(line)}</tspan>`,
     )
     .join('');
   const descSpans = descLines
     .map(
       (line, index) =>
-        `<tspan x="${PAD}" y="${descTop + index * DESC_LINE_HEIGHT}">${esc(line)}</tspan>`,
+        `<tspan x="${TEXT_X}" y="${descTop + index * DESC_LINE_HEIGHT}">${esc(line)}</tspan>`,
     )
     .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="${COLORS.bg}"/>
-  <rect width="${WIDTH}" height="6" fill="${COLORS.accent}"/>
-  <text x="${PAD}" y="150" font-family="${SANS}" font-size="20" font-weight="600" letter-spacing="3.2" fill="${COLORS.accent}">${esc(label)}</text>
-  <text font-family="${SERIF}" font-size="${size}" font-weight="600" fill="${COLORS.text}">${titleSpans}</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${COLORS.bgTop}"/>
+      <stop offset="1" stop-color="${COLORS.bgBottom}"/>
+    </linearGradient>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+  </defs>
+  <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#bg)"/>
+  <rect x="${CARD.x + 10}" y="${CARD.y + 16}" width="${CARD.w}" height="${CARD.h}" rx="${CARD.r}" fill="${COLORS.shadow}" opacity="0.65" filter="url(#soft)"/>
+  <rect x="${CARD.x - 8}" y="${CARD.y - 10}" width="${CARD.w}" height="${CARD.h}" rx="${CARD.r}" fill="#ffffff" opacity="0.55" filter="url(#soft)"/>
+  <rect x="${CARD.x}" y="${CARD.y}" width="${CARD.w}" height="${CARD.h}" rx="${CARD.r}" fill="${COLORS.card}"/>
+  <text x="${TEXT_X}" y="148" font-family="${SANS}" font-size="22" font-weight="700" letter-spacing="3.6" fill="${COLORS.label}">${esc(label)}</text>
+  <rect x="${TEXT_X}" y="162" width="52" height="5" rx="2.5" fill="${COLORS.accent}"/>
+  <text font-family="${SANS}" font-size="${size}" font-weight="700" letter-spacing="-0.5" fill="${COLORS.text}">${titleSpans}</text>
   <text font-family="${SANS}" font-size="${DESC_SIZE}" fill="${COLORS.muted}">${descSpans}</text>
-  <rect x="${PAD}" y="${RULE_Y}" width="${CONTENT_WIDTH}" height="1" fill="${COLORS.border}"/>
-  <text x="${PAD}" y="${FOOTER_Y}" font-family="${SANS}" font-size="22" fill="${COLORS.text}">${SITE_HOST}</text>
-  <text x="${WIDTH - PAD}" y="${FOOTER_Y}" text-anchor="end" font-family="${SANS}" font-size="22" fill="${COLORS.muted}">${SITE_NAME}</text>
+  <circle cx="${TEXT_X + 6}" cy="${FOOTER_Y - 8}" r="8" fill="${COLORS.accent}"/>
+  <text x="${TEXT_X + 28}" y="${FOOTER_Y}" font-family="${SANS}" font-size="24" font-weight="700" fill="${COLORS.text}">${SITE_HOST}</text>
+  <text x="${CARD.x + CARD.w - PAD}" y="${FOOTER_Y}" text-anchor="end" font-family="${SANS}" font-size="24" font-weight="600" fill="${COLORS.label}">${SITE_NAME}</text>
 </svg>`;
 };
 

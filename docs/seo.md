@@ -46,8 +46,8 @@ them and the GitHub Actions deploy publishes them).
   same per-page card instead of one site-wide image.
 - Rasterising uses `sharp`, which is already installed for Astro's image
   service, so no dependency was added. The SVG renderer ignores embedded web
-  fonts and draws with the host's serif/sans faces, so glyph widths vary a
-  little between build machines while the layout does not.
+  fonts and draws with the host's sans faces, so glyph widths vary a little
+  between build machines while the layout does not.
 - `npm run seo:audit` fails if any page's `og:image` file is missing from
   `dist/`.
 - `astro dev` does not generate cards; they exist after `npm run build`, and
