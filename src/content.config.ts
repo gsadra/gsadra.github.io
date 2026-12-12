@@ -13,6 +13,7 @@ const projects = defineCollection({
     technologies: z.array(z.string()).default([]),
     github: z.url().optional(),
     demo: z.url().optional(),
+    pypi: z.url().optional(),
     featured: z.boolean().default(false),
     status: z.enum([...projectStatuses]),
     date: z.coerce.date(),

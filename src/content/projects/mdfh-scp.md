@@ -9,6 +9,7 @@ technologies:
   - Packaging
   - GitHub Actions
 github: "https://github.com/gsadra/mdfh-scp"
+pypi: "https://pypi.org/project/mdfh-scp"
 featured: true
 status: "Completed"
 date: 2026-01-01

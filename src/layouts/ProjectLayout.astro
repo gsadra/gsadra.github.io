@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, description, status, category, technologies, github, demo, date } =
+const { title, description, status, category, technologies, github, demo, pypi, date } =
   project.data;
 
 const site = Astro.site ?? new URL(Astro.url.origin);
@@ -89,6 +89,19 @@ const statusClass =
             github && (
               <a class="button" href={github} target="_blank" rel="noopener noreferrer">
                 View repository
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+            )
+          }
+          {
+            pypi && (
+              <a
+                class="button button--ghost"
+                href={pypi}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on PyPI
                 <Icon name="arrow-up-right" size={14} />
               </a>
             )

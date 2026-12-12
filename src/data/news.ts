@@ -10,6 +10,11 @@ export interface NewsItem {
  */
 export const news: NewsItem[] = [
   {
+    date: '2026-12',
+    text: 'New blog post: Introducing this site — what is on it, how it is built, and what I publish here.',
+    href: '/blog/introducing-this-site/',
+  },
+  {
     date: '2026-11',
     text: 'Working on Feasibility Study of Tire size 195R14 Production in Iran',
     href: '/projects/',
