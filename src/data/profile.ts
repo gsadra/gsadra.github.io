@@ -90,11 +90,6 @@ export const profileLinks: ProfileLink[] = [
     : []),
 ];
 
-/** The footer keeps only the two primary ways to reach me. */
-export const footerLinks: ProfileLink[] = profileLinks.filter(
-  (link) => link.icon === 'email' || link.icon === 'github',
-);
-
 /** All configured external profiles, for JSON-LD `sameAs`. */
 export const sameAsProfiles: string[] = [
   profile.social.github,

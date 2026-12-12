@@ -1,0 +1,125 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Icon from '../components/Icon.astro';
+import { donationOptions, hasInternationalOption } from '../data/donation';
+
+const description = 'Ways to donate to the work published on this site and its projects.';
+---
+
+<PageLayout
+  title="Donation | Sadra Gholami"
+  description={description}
+  heading="Donation"
+  lede="Everything on this site is free to read and use. If the work has been useful to you, here is how you can donate."
+>
+  <div class="donation">
+    <section class="donation__block" aria-labelledby="donations">
+      <h2 id="donations">Donations</h2>
+      <p class="donation__text">
+        There are no ads, no sponsors, and no tracking scripts on this site, and
+        nothing here is behind a payment. If you would like to donate anyway, the
+        available options are listed below.
+      </p>
+
+      <ul class="donation__options" role="list">
+        {
+          donationOptions.map((option) => (
+            <li class="donation__option">
+              <a
+                class="button"
+                href={option.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Donate via {option.platform}
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+              <p class="donation__detail">{option.detail}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      {
+        !hasInternationalOption && (
+          <p class="donation__note">
+            Donations from outside Iran are not possible yet. When an international
+            option is available, it will be listed on this page.
+          </p>
+        )
+      }
+    </section>
+  </div>
+</PageLayout>
+
+<style>
+  .donation {
+    display: grid;
+    gap: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+    padding-bottom: 4.5rem;
+  }
+
+  .donation__block h2 {
+    font-size: var(--fs-xl);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.25rem;
+  }
+
+  .donation__text {
+    max-width: 60ch;
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .donation__options {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .donation__option {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+
+  .donation__detail {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+
+  .donation__note {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    max-width: 60ch;
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    color: var(--accent-contrast);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color var(--duration) var(--ease),
+      border-color var(--duration) var(--ease);
+  }
+
+  .button:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--accent-contrast);
+  }
+</style>

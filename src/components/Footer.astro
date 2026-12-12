@@ -1,6 +1,5 @@
 ---
-import SocialLinks from './SocialLinks.astro';
-import { footerLinks, profile } from '../data/profile';
+import { profile } from '../data/profile';
 import { latestContentDate } from '../utils/content';
 import { formatMonthYear } from '../utils/dates';
 
@@ -15,7 +14,10 @@ const lastUpdated = formatMonthYear(await latestContentDate());
       <p class="footer__note">Content last updated {lastUpdated}.</p>
     </div>
 
-    <SocialLinks links={footerLinks} variant="icons" class="footer__links" />
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="/contact/">Contact</a>
+      <a href="/donation/">Donation</a>
+    </nav>
   </div>
 </footer>
 
@@ -46,6 +48,23 @@ const lastUpdated = formatMonthYear(await latestContentDate());
     font-size: var(--fs-xs);
     line-height: 1.6;
     color: var(--muted);
+  }
+
+  .footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+  }
+
+  .footer__nav a {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .footer__nav a:hover {
+    color: var(--accent);
   }
 
   @media (max-width: 560px) {
