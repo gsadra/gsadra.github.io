@@ -23,7 +23,7 @@ export interface ProfileLink {
 
 export const profile = {
   name: 'Sadra Gholami',
-  title: 'Data Science / Machine Learning',
+  title: 'Industrial Engineering Student & Researcher',
 
   /** Public contact address shown in the sidebar, contact page, and footer. */
   email: 'gsadra@proton.me',
