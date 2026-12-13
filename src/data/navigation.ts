@@ -6,10 +6,8 @@ export interface NavItem {
 export const navigation: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
-  { label: 'Research', href: '/research/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'Projects', href: '/projects/' },
-  { label: 'CV', href: '/cv/' },
 ];
 
 /** True when `href` is the current section (not just its own page). */
