@@ -420,6 +420,73 @@ b {
   color: var(--muted);
 }
 
+/* Book card at the top of a book post ------------------------------------ */
+
+.prose .book {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.5rem;
+  margin-block: 0 1.9rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+}
+
+.prose .book img {
+  flex: none;
+  width: 128px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background-color: var(--bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.prose .book figcaption {
+  flex: 1 1 14rem;
+  margin-top: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.book__title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.book__meta {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.book__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+}
+
+.book__link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.7rem;
+}
+
+.book__label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 /* Utilities ------------------------------------------------------------- */
 
 .visually-hidden {
